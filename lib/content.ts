@@ -9,6 +9,14 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: 'inkling-500k',
+    blurb: 'Rust + Vulkan inference engine, 500K-token context on one consumer GPU',
+    description: "A from-scratch Rust + Vulkan inference engine for Inkling 2 Mini (26B MoE), built to answer questions about a half-million-token document on a single RX 6700. Prefills 500K tokens in 152 minutes and decodes at ~13 tok/s in 10 GB of VRAM. Forward pass matches llama.cpp, and the repo documents the failures next to the wins.",
+    github: 'https://github.com/kiazh/inkling-500k',
+    year: '2026',
+    status: null,
+  },
+  {
     name: 'Facial Recognition',
     blurb: 'face verification with a Siamese network',
     description: "Face verification with a Siamese network, it compares faces instead of memorizing them so adding a new person doesn't mean retraining the whole thing. Also built a document scanner next to it while I was figuring out TensorFlow and OpenCV.",

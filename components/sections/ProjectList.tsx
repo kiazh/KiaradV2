@@ -5,9 +5,13 @@ import type { Project } from '@/lib/content'
 
 export function ProjectList({ projects }: { projects: Project[] }) {
   return (
-    <ul className="reveal reveal-2" style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: 'var(--s5)' }}>
-      {projects.map((p) => (
-        <li key={p.name}>
+    <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: 'var(--s5)' }}>
+      {projects.map((p, i) => (
+        <li
+          key={p.name}
+          className="project-item"
+          style={{ animationDelay: `${0.12 + i * 0.07}s` }}
+        >
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginBottom: '6px' }}>
             <a
               href={p.github}
@@ -18,11 +22,11 @@ export function ProjectList({ projects }: { projects: Project[] }) {
             >
               <ScrambleText text={p.name} />
             </a>
-            <span className="font-mono-accent" style={{ color: 'var(--muted)', fontSize: '12px' }}>
+            <span className="font-mono-accent project-year" style={{ fontSize: '12px' }}>
               {p.year}
             </span>
           </div>
-          <p style={{ color: 'var(--muted)', fontSize: '15px', lineHeight: 1.7, margin: 0, maxWidth: '560px' }}>
+          <p className="project-desc" style={{ fontSize: '15px', lineHeight: 1.7, margin: 0, maxWidth: '560px' }}>
             {p.description}
           </p>
         </li>
